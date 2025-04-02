@@ -34,3 +34,4 @@
 .clang-format
 *build*
 .cache/
+/build
