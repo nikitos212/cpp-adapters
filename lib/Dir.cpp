@@ -1,4 +1,9 @@
-#include "./processing.h"
+#include <filesystem>
+#include <stack>
+#include <vector>
+#include <optional>
+
+namespace fs = std::filesystem;
 
 template <typename T>
 constexpr bool has_get_v = requires(T t, std::vector<fs::path>& v) {
@@ -97,29 +102,23 @@ class Dir {
             }
         };
 public:
-    explicit Dir(const fs::path& directory, bool recursive = false) {
-        if (recursive) {
-            for (auto iter = RecursiveFileIterator(directory); iter != RecursiveFileIterator(fs::path()); ++iter) {
-                files.push_back(*iter);
-            }
-        } else {
-            for (auto iter = FileIterator(directory); iter != FileIterator(fs::path()); ++iter) {
-                files.push_back(*iter);
-            }
-        }
-    }
-    auto begin() const { return files.begin(); }
-    auto end() const { return files.end(); }
+    explicit Dir(const fs::path& directory, bool recursive = false) : directory_(directory), isRecursive(recursive) {}
 
-    template <typename T>
-    Dir& operator|(T&& other) {
-        other.action(files, isOpen, tokens);
-        return *this;
+    RecursiveFileIterator begin() const {
+        return RecursiveFileIterator(directory_);
+    }
+    
+    RecursiveFileIterator end() const {
+        return RecursiveFileIterator(directory_);
+    }
+
+    template <typename NextAdapter>
+    auto operator|(NextAdapter&& next) const {
+        return next(*this);
     }
 
 
 private:
-    std::vector<std::string> tokens;
-    std::vector<fs::path> files;
-    bool isOpen = false;
+    const fs::path& directory_;
+    bool isRecursive = false;
 };

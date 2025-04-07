@@ -1,17 +1,17 @@
-#include "./processing.h"
+#include <iostream>
 
 class Out {
     public:
-        explicit Out(std::ostream& os, char delimter) : os_(os), delimter_(delimter) {};
+        explicit Out(std::ostream& os) : os_(os) {};
 
-        void action (std::vector<fs::path>& v, bool& isOpen, std::vector<std::string>& tokens) {
-            for (auto& i : tokens) {
-                os_ << i << delimter_;
+        template<typename Input>
+        void  operator()(const Input& input) const {
+            for (auto& i : input) {
+                os_ << i << '\n';
             }
         }
         
     
     private:
         std::ostream& os_;
-        char delimter_;
     };
