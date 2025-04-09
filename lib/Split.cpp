@@ -21,6 +21,7 @@ public:
             }
 
             auto& operator*() { return cur_str; }
+            auto& operator*() const{ return cur_str; }
             Iterator& operator++() { step(); return *this; }
             bool operator!=(const Iterator& other) const { return current_ != other.end_; }
 

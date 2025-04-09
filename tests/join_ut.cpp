@@ -1,4 +1,4 @@
-#include <processing.h>
+#include "../lib/processing.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
@@ -17,7 +17,7 @@ struct Group {
     bool operator==(const Group& other) const = default;
 };
 
-/* TEST(SimpleTest, JoinKV) {
+TEST(SimpleTest, JoinKV) {
     std::vector<KV<int, std::string>> left = {{0, "a"}, {1, "b"}, {2, "c"}, {3, "d"}, {1, "e"}};
     std::vector<KV<int, std::string>> right = {{0, "f"}, {1, "g"}, {3, "i"}};
 
@@ -63,4 +63,4 @@ TEST(SimpleTest, JoinComparators) {
             JoinResult<Student, Group>{Student{1, "e"}, Group{1, "g"}}
         )
     );
-} */
+}

@@ -17,6 +17,7 @@ public:
         }
 
         auto& operator*() { return *current_; }
+        const auto& operator*() const { return *current_; }
         Iterator& operator++() { ++current_; return *this; }
         bool operator!=(const Iterator& other) const { return current_ != other.end_; }
 
@@ -25,7 +26,7 @@ public:
     };
 
     auto begin() const { return Iterator( obj_.begin(), obj_.end()); }
-    auto end() const { return Iterator(  obj_.end(), obj_.end()); }
+    auto end() const { return Iterator( obj_.end(), obj_.end()); }
 
     template <typename NextAdapter>
     auto operator|(NextAdapter&& next) const {

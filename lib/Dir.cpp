@@ -1,14 +1,9 @@
 #include <filesystem>
 #include <stack>
-#include <vector>
 #include <optional>
 
 namespace fs = std::filesystem;
 
-template <typename T>
-constexpr bool has_get_v = requires(T t, std::vector<fs::path>& v) {
-    { t.get(v) };  
-};
 
 class Dir {
     class RecursiveFileIterator {

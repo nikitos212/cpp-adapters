@@ -6,7 +6,7 @@ class Write {
 
         template<typename Input>
         Input operator()(const Input& input) const {
-            for (auto& i : input) {
+            for (const auto& i : input) {
                 os_ << i << delimter_;
             }
             return input;

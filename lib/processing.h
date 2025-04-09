@@ -10,3 +10,6 @@
 #include "./Write.cpp"
 #include "./DropNullopt.cpp"
 #include "./Transform.cpp"
+#include "./Join.cpp"
+#include "./SplitExpected.cpp"
+#include "./AggregateByKey.cpp"

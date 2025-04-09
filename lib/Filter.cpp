@@ -3,7 +3,6 @@
 template <typename Func>
 class Filter {
 public:
-    //explicit Filter(const Func& func) : func_(func) {}
     explicit Filter(Func func) : func_(std::move(func)) {}
 
     template <typename Input>

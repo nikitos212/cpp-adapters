@@ -16,10 +16,11 @@ public:
             using UnderlyingIt = decltype(std::declval<Input>().begin());
 
             Iterator(UnderlyingIt begin, UnderlyingIt end, Func func)
-                : current_(begin), end_(end), func_(std::move(func)) {
+                : current_(begin), end_(end), func_(func) {
             }
 
             auto operator*() { return func_(*current_); }
+            auto operator*() const { return func_(*current_); }
             Iterator& operator++() { ++current_; return *this; }
             bool operator!=(const Iterator& other) const { return current_ != other.end_; }
 

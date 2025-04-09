@@ -1,4 +1,4 @@
-#include <processing.h>
+#include "../lib/processing.h"
 
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
